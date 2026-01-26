@@ -4672,7 +4672,7 @@ app.get('/automation', async (c) => {
                     class="input-field" 
                     placeholder="https://yourdomain.com (leave empty to use database URL)"
                 />
-                <p class="text-xs text-gray-500 mt-1">Enter your custom tracking URL. Leave empty to use URL from database. The ?ref= parameter will be added automatically.</p>
+                <p class="text-xs text-gray-500 mt-1">Enter your custom tracking URL (must end with =). The base64 encoded email will be appended directly to the end.</p>
             </div>
             
             <div class="mt-4 text-center">
@@ -5140,9 +5140,9 @@ app.post('/api/automation/test-send-debug', async (c) => {
     const useReplyTrick = Math.random() < 0.5
     const subject = useReplyTrick ? 'Re: ' + baseSubject : baseSubject
     
-    // Build tracking URL with base64 encoded email
+    // Build tracking URL with base64 encoded email (appended directly to base URL)
     const encodedEmail = btoa(pending.email)
-    const trackingUrl = baseUrl + '?ref=' + encodedEmail
+    const trackingUrl = baseUrl + encodedEmail
     
     logs.push(`📝 Subject: ${subject}${useReplyTrick ? ' (Reply mode)' : ''}`)
     logs.push(`🎨 Template: ${templateKey}`)

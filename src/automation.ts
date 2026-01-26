@@ -200,9 +200,9 @@ export async function handleScheduled(env: Bindings) {
           }
         }
         
-        // Build tracking URL with base64 encoded email
+        // Build tracking URL with base64 encoded email (appended directly to base URL)
         const encodedEmail = btoa(item.email)
-        const trackingUrl = currentUrl.url + '?ref=' + encodedEmail
+        const trackingUrl = currentUrl.url + encodedEmail
         
         // Get random template (1-29) from main invoice system
         const templateKey = getRandomTemplate()
