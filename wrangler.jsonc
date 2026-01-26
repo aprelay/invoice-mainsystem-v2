@@ -6,8 +6,8 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "invoice-automation-v2",
-      "database_id": "NEW_D1_DATABASE_ID_HERE"
+      "database_name": "invoice-automation",
+      "database_id": "923b491e-5cc9-4e0b-82cf-1df59c9659e8"
     }
   ],
   "kv_namespaces": [
