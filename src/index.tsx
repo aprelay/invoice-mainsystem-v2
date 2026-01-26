@@ -5449,11 +5449,11 @@ app.post('/api/automation/batch', async (c) => {
     // Helper function to get random item
     const getRandom = (arr: any[]) => arr[Math.floor(Math.random() * arr.length)]
     
-    // Helper function to generate random due date (15-45 days from now)
+    // Helper function to generate random completion date (10-15 days AGO)
     const getRandomDueDate = () => {
-      const days = 15 + Math.floor(Math.random() * 31) // 15-45 days
+      const days = 10 + Math.floor(Math.random() * 6) // 10-15 days ago
       const date = new Date()
-      date.setDate(date.getDate() + days)
+      date.setDate(date.getDate() - days) // MINUS to go backwards
       return date.toISOString().split('T')[0]
     }
     
